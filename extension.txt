@@ -1,0 +1,9 @@
+For my Phase 3 extension, I am expanding both the Animator drawing language and the web interface with four connected features:
+
+1. Custom Geometric Shape Constructors: In addition to Line, I will add Circle(center, radius), Arc(center, radius, start_deg, end_deg), and RegularPolygon(center, radius, sides, rotation_deg) variants to Shape in shape.gleam and register their constructors in evaluator.gleam. In render.gleam, each shape will be converted into smooth multi-point RenderPath polylines while keeping Point, Line, and Path unchanged for full backward compatibility.
+
+2. Per-Shape RGB Colors: I will add a Colored(shape, r, g, b) wrapper variant to Shape so user programs can assign explicit RGB colors (0-255) to individual shapes and even animate colors dynamically using shape_slider instead of only using the default automatic color cycle.
+
+3. Trigonometry Built-in Functions: Because user expressions operate on integers, I will add scaled trigonometry functions sin(deg, scale) and cos(deg, scale) to builtins.gleam. These return integer-rounded values of scale * sin(deg) and scale * cos(deg) in degrees, making parametric orbits, flower petals, and spiral patterns easy to write.
+
+4. Canvas Theme Switcher and Showcase Drawing: In the UI control panel, I will add a canvas theme selector (Dark, Light, and Blueprint modes) and a new "spirograph" drawing preset that combines Circle, Arc, RegularPolygon, Colored, and sin/cos.
